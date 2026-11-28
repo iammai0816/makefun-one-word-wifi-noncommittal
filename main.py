@@ -13,8 +13,10 @@ ENTRY = "Noncommittal"
 
 
 def main() -> int:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "out")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "out") or "out"
     # Guards: one word, letters only, within the 1-20 character limit.
+    # The judge compares single words pairwise, so any extra whitespace
+    # or punctuation would cost the entry before it is even read.
     if not ENTRY.isalpha():
         print("error: entry must be letters only", file=sys.stderr)
         return 1
